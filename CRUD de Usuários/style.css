@@ -1,0 +1,163 @@
+/* Configurações Gerais e Cores baseadas na imagem */
+:root {
+    --bg-gradient: linear-gradient(135deg, #f8a5c2 0%, #f78282 100%);
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --input-bg: rgba(255, 255, 255, 0.3);
+    --text-color: #ffffff;
+    --accent-color: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-weight: 300;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Container do Formulário (Efeito Vidro) */
+#formAluno, .modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 30px;
+}
+
+/* Inputs Estilizados conforme a imagem */
+.input-wrapper {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px; /* Estilo arredondado da imagem */
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: white;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* Botões */
+.btn {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin: 5px;
+}
+
+.btn-primary {
+    background: white;
+    color: #f78282;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    background: #fff0f0;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Tabela de Dados */
+#tabelaContainer {
+    width: 100%;
+    max-width: 900px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+td {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+}
+
+tr td:first-child { border-radius: 15px 0 0 15px; }
+tr td:last-child { border-radius: 0 15px 15px 0; }
+
+.btn-edit { background: #45d9a5; color: white; }
+.btn-danger { background: #ff4d4d; color: white; }
+
+/* Modal */
+.modal {
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+}
+
+.modal-content {
+    margin: 10% auto;
+    width: 90%;
+    max-width: 500px;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}

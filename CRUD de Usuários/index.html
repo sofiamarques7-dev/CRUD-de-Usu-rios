@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>CRUD de Usuários</title>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Cadastro de Usuários</h1>
+    <form id="formAluno" class="input-row">
+        <div class="input-wrapper">
+            <label for="inputNome">Nome:</label>
+            <input type="text" id="inputNome" placeholder="Digite o nome" required>
+        </div>
+        <div class="input-wrapper">
+            <label for="inputIdade">Idade:</label>
+            <input type="number" id="inputIdade" min="18" max="120" placeholder="Digite a idade (mín. 18)" required>
+        </div>
+        <div class="input-wrapper">
+            <label for="inputgmail">@gmail:</label>
+            <input type="email" id="inputgmail" placeholder="Ex: aluno@gmail.com" required>
+        </div>
+        <div class="button-group">
+            <button type="button" id="btnAdicionar" class="btn btn-primary">Adicionar Aluno</button>
+            <button type="button" id="btnOrdenar" class="btn btn-secondary">Ordenar A-Z</button>
+        </div>
+    </form>
+
+    <div class="search-wrapper">
+         <input type="text" id="inputBusca" placeholder="Buscar por nome...">
+    </div>
+
+    <div id="tabelaContainer"></div>
+
+    <div id="modalEditar" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Editar Aluno</h2>
+                <form id="formEditar" class="form-group">
+                    <input type="hidden" id="editIndice">
+                    
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <label for="editNome">Nome:</label>
+                            <input type="text" id="editNome" required>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="editIdade">Idade:</label>
+                            <input type="number" id="editIdade" min="18" max="120" required>
+                        </div>
+                    </div>
+                        <div class="input-row">
+                            <div class="input-wrapper">
+                                <label for="editgmail">@gmail:</label>
+                                <input type="email" id="editgmail" required>
+                            </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelarEdicao">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+</body>
+</html>
